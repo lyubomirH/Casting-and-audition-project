@@ -11,7 +11,7 @@ public class Application
     public int CandidateId { get; set; }
     public User? Candidate { get; set; }
     public string CoverLetter { get; set; } = string.Empty;
-    public string Status { get; set; } = "Pending"; // Pending, Approved, Rejected
+    public string Status { get; set; } = Constants.ApplicationStatuses.Pending;
     public DateTime AppliedOn { get; set; } = DateTime.UtcNow;
     public Audition? Audition { get; set; }
 }

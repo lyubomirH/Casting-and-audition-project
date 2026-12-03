@@ -10,7 +10,7 @@ public class User
     public string FullName { get; set; } = string.Empty;
     public string Email { get; set; } = string.Empty;
     public string PasswordHash { get; set; } = string.Empty;
-    public string Role { get; set; } = "Candidate"; // Candidate, Organizer, Admin
+    public string Role { get; set; } = Constants.UserRoles.Candidate;
     public string Bio { get; set; } = string.Empty;
     public string ProfilePictureUrl { get; set; } = string.Empty;
 
