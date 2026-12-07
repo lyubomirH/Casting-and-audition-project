@@ -1,4 +1,3 @@
-﻿// CastingStarsDbContext.cs
 using CastingStars.Data.Entities;
 using Microsoft.EntityFrameworkCore;
 
@@ -17,12 +16,8 @@ public class CastingStarsDbContext : DbContext
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
-        modelBuilder.ApplyConfigurationsFromAssembly(typeof(CastingStarsDbContext).Assembly);
 
-        modelBuilder.Entity<Application>()
-            .HasOne(a => a.Candidate)
-            .WithMany(u => u.Applications)
-            .HasForeignKey(a => a.CandidateId)
-            .OnDelete(DeleteBehavior.Restrict);
+        // Всички IEntityTypeConfiguration<T> класове от папка Configurations.
+        modelBuilder.ApplyConfigurationsFromAssembly(typeof(CastingStarsDbContext).Assembly);
     }
 }

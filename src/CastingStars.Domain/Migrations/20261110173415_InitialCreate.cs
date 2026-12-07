@@ -105,7 +105,7 @@ namespace CastingStars.Domain.Migrations
                         column: x => x.CandidateId,
                         principalTable: "Users",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                 });
 
             migrationBuilder.CreateTable(
