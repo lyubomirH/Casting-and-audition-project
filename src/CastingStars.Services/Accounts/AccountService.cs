@@ -68,6 +68,8 @@ public class AccountService : IAccountService
     {
         if (string.IsNullOrWhiteSpace(fullName))
             return ServiceResult.Failure("Името е задължително.");
+        if (!UrlValidator.IsSafeOrEmpty(profilePictureUrl))
+            return ServiceResult.Failure("Снимката трябва да е валиден http/https адрес.");
 
         var user = await _db.Users.FindAsync(userId);
         if (user is null) return ServiceResult.Failure("Потребителят не е намерен.");
