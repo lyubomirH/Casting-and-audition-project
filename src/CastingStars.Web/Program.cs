@@ -1,3 +1,4 @@
+using CastingStars.Services;
 using CastingStars.Domain.Security;
 using CastingStars.Data.Seed;
 using CastingStars.Domain;
@@ -6,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllersWithViews();
-builder.Services.AddSingleton<IPasswordHasher, Pbkdf2PasswordHasher>();
+builder.Services.AddCastingStarsServices();
 
 builder.Services.AddDbContext<CastingStarsDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));

@@ -11,6 +11,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\CastingStars.Domain\CastingStars.Domain.csproj" />
+    <ProjectReference Include="..\CastingStars.Services\CastingStars.Services.csproj" />
   </ItemGroup>
 
   <PropertyGroup>
