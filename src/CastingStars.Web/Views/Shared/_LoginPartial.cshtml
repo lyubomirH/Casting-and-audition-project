@@ -1,0 +1,29 @@
+@using CastingStars.Web.Infrastructure
+@using System.Security.Claims
+
+<ul class="navbar-nav">
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        var role = User.FindFirstValue(ClaimTypes.Role) ?? string.Empty;
+        <li class="nav-item">
+            <span class="navbar-text me-3">
+                @User.Identity.Name
+                <span class="badge bg-secondary">@RoleNames.ToDisplay(role)</span>
+            </span>
+        </li>
+        <li class="nav-item">
+            <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                <button type="submit" class="btn btn-link nav-link text-dark">Изход</button>
+            </form>
+        </li>
+    }
+    else
+    {
+        <li class="nav-item">
+            <a class="nav-link text-dark" asp-controller="Account" asp-action="Login">Вход</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link text-dark" asp-controller="Account" asp-action="Register">Регистрация</a>
+        </li>
+    }
+</ul>
