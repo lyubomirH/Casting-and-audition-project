@@ -41,9 +41,23 @@
         }
     </div>
 
+    @if (open && User.IsCandidate())
+    {
+        <div class="card-footer bg-transparent">
+            <a asp-controller="Applications" asp-action="Create" asp-route-castingId="@Model.Id" class="btn btn-primary">Кандидатствай</a>
+        </div>
+    }
+    else if (open && User.Identity?.IsAuthenticated != true)
+    {
+        <div class="card-footer bg-transparent">
+            <a asp-controller="Account" asp-action="Login" asp-route-returnUrl="/Castings/Details/@Model.Id" class="btn btn-primary">Влез, за да кандидатстваш</a>
+        </div>
+    }
+
     @if (canManage && User.Identity?.IsAuthenticated == true)
     {
         <div class="card-footer bg-transparent d-flex gap-2">
+            <a asp-controller="Applications" asp-action="ForCasting" asp-route-castingId="@Model.Id" class="btn btn-primary">Кандидатури (@Model.Applications.Count)</a>
             <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-secondary">Редактирай</a>
             <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-danger">Изтрий</a>
         </div>

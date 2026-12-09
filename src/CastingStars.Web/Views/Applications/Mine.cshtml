@@ -1,0 +1,56 @@
+@model IReadOnlyList<CastingStars.Data.Entities.Application>
+@{
+    ViewData["Title"] = "Моите кандидатури";
+}
+
+<h1 class="h2 mb-3">Моите кандидатури</h1>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-secondary">
+        Все още нямате кандидатури. <a asp-controller="Castings" asp-action="Index">Разгледайте кастингите</a>.
+    </div>
+}
+else
+{
+    <table class="table table-hover align-middle">
+        <thead>
+            <tr>
+                <th>Кастинг</th>
+                <th>Подадена на</th>
+                <th>Статус</th>
+                <th>Прослушване</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var a in Model)
+            {
+                <tr>
+                    <td><a asp-controller="Castings" asp-action="Details" asp-route-id="@a.CastingId">@a.Casting?.Title</a></td>
+                    <td>@a.AppliedOn.ToLocalTime().ToString("dd.MM.yyyy")</td>
+                    <td><partial name="_ApplicationStatusBadge" model="a.Status" /></td>
+                    <td>
+                        @if (a.Audition is not null)
+                        {
+                            <span>@a.Audition.ScheduledOn.ToLocalTime().ToString("dd.MM.yyyy HH:mm"), @a.Audition.Location</span>
+                        }
+                        else
+                        {
+                            <span class="text-muted">—</span>
+                        }
+                    </td>
+                    <td class="text-end">
+                        @if (a.Status == "Pending")
+                        {
+                            <form asp-action="Withdraw" asp-route-id="@a.Id" method="post" class="d-inline"
+                                  onsubmit="return confirm('Да оттегля ли кандидатурата?');">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Оттегли</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

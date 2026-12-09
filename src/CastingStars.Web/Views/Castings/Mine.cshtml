@@ -43,6 +43,7 @@ else
                     </td>
                     <td class="text-center">@c.Applications.Count</td>
                     <td class="text-end">
+                        <a asp-controller="Applications" asp-action="ForCasting" asp-route-castingId="@c.Id" class="btn btn-sm btn-outline-primary">Кандидатури</a>
                         <a asp-action="Edit" asp-route-id="@c.Id" class="btn btn-sm btn-outline-secondary">Редактирай</a>
                     </td>
                 </tr>

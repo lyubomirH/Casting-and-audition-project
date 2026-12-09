@@ -1,0 +1,10 @@
+@model string
+@{
+    var (css, text) = Model switch
+    {
+        "Approved" => ("bg-success", "Одобрена"),
+        "Rejected" => ("bg-danger", "Отхвърлена"),
+        _ => ("bg-warning text-dark", "Очаква решение")
+    };
+}
+<span class="badge @css">@text</span>

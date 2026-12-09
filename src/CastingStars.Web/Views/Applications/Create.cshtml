@@ -1,0 +1,33 @@
+@model CastingStars.Web.ViewModels.Applications.ApplyViewModel
+@{
+    ViewData["Title"] = "Кандидатстване";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <h1 class="h3">Кандидатстване</h1>
+        <p class="text-muted">Кастинг: <strong>@Model.CastingTitle</strong></p>
+
+        <form asp-action="Create" method="post" class="card card-body shadow-sm">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+            <input type="hidden" asp-for="CastingId" />
+            <input type="hidden" asp-for="CastingTitle" />
+
+            <div class="mb-3">
+                <label asp-for="CoverLetter" class="form-label"></label>
+                <textarea asp-for="CoverLetter" class="form-control" rows="7"
+                          placeholder="Разкажете накратко за опита си и защо сте подходящи за ролята…"></textarea>
+                <span asp-validation-for="CoverLetter" class="text-danger small"></span>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">Изпрати кандидатура</button>
+                <a asp-controller="Castings" asp-action="Details" asp-route-id="@Model.CastingId" class="btn btn-outline-secondary">Отказ</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
