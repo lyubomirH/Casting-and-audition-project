@@ -1,0 +1,51 @@
+@using CastingStars.Web.Infrastructure
+@model CastingStars.Data.Entities.Casting
+@{
+    ViewData["Title"] = Model.Title;
+    var open = Model.IsOpen(DateTime.UtcNow);
+    var canManage = User.IsAdmin() || Model.OrganizerId == User.GetUserId();
+}
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-action="Index">Кастинги</a></li>
+        <li class="breadcrumb-item active" aria-current="page">@Model.Title</li>
+    </ol>
+</nav>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <div class="d-flex justify-content-between align-items-start">
+            <h1 class="h3">@Model.Title</h1>
+            <span class="badge @(open ? "bg-success" : "bg-secondary")">@(open ? "Приема кандидатури" : "Срокът е изтекъл")</span>
+        </div>
+
+        <dl class="row mt-3">
+            <dt class="col-sm-3">Организатор</dt>
+            <dd class="col-sm-9">@Model.Organizer?.FullName</dd>
+            <dt class="col-sm-3">Място</dt>
+            <dd class="col-sm-9">@(string.IsNullOrEmpty(Model.Location) ? "—" : Model.Location)</dd>
+            <dt class="col-sm-3">Краен срок</dt>
+            <dd class="col-sm-9">@Model.Deadline.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</dd>
+            <dt class="col-sm-3">Кандидатури</dt>
+            <dd class="col-sm-9">@Model.Applications.Count</dd>
+        </dl>
+
+        <h2 class="h5">Описание</h2>
+        <p style="white-space: pre-line">@Model.Description</p>
+
+        @if (!string.IsNullOrWhiteSpace(Model.Requirements))
+        {
+            <h2 class="h5">Изисквания</h2>
+            <p style="white-space: pre-line">@Model.Requirements</p>
+        }
+    </div>
+
+    @if (canManage && User.Identity?.IsAuthenticated == true)
+    {
+        <div class="card-footer bg-transparent d-flex gap-2">
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-secondary">Редактирай</a>
+            <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-danger">Изтрий</a>
+        </div>
+    }
+</div>

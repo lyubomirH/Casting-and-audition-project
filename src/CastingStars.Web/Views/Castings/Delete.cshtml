@@ -1,0 +1,20 @@
+@model CastingStars.Data.Entities.Casting
+@{
+    ViewData["Title"] = "Изтриване на кастинг";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card border-danger shadow-sm">
+            <div class="card-body">
+                <h1 class="h4 text-danger">Изтриване на кастинг</h1>
+                <p>Сигурни ли сте, че искате да изтриете <strong>@Model.Title</strong>?</p>
+                <p class="text-muted small">Ще бъдат изтрити и всички @Model.Applications.Count кандидатури по него. Действието е необратимо.</p>
+                <form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="d-flex gap-2">
+                    <button type="submit" class="btn btn-danger">Изтрий</button>
+                    <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline-secondary">Отказ</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
