@@ -1,5 +1,6 @@
 using CastingStars.Domain.Security;
 using CastingStars.Services.Accounts;
+using CastingStars.Services.Admin;
 using CastingStars.Services.Applications;
 using CastingStars.Services.Auditions;
 using CastingStars.Services.Castings;
@@ -25,6 +26,7 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IAuditionService, AuditionService>();
         services.AddScoped<IProjectService, ProjectService>();
         services.AddScoped<IUserService, UserService>();
+        services.AddScoped<IAdminService, AdminService>();
 
         return services;
     }

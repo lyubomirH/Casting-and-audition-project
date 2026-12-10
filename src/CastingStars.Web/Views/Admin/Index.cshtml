@@ -1,0 +1,74 @@
+@model CastingStars.Web.ViewModels.Admin.AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Админ панел";
+    var s = Model.Statistics;
+    var tiles = new (string Label, int Value, string Hint)[]
+    {
+        ("Потребители", s.Users, $"{s.Candidates} кандидати · {s.Organizers} организатори"),
+        ("Кастинги", s.Castings, $"{s.OpenCastings} активни"),
+        ("Кандидатури", s.Applications, $"{s.PendingApplications} очакват решение"),
+        ("Прослушвания", s.Auditions, ""),
+        ("Проекти", s.Projects, "")
+    };
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h2 mb-0">Админ панел</h1>
+    <div class="d-flex gap-2">
+        <a asp-action="Users" class="btn btn-outline-primary">Потребители</a>
+        <form asp-action="RecalculatePopularity" method="post">
+            <button type="submit" class="btn btn-outline-secondary">Преизчисли Popularity</button>
+        </form>
+    </div>
+</div>
+
+<div class="row row-cols-2 row-cols-md-5 g-3 mb-4">
+    @foreach (var t in tiles)
+    {
+        <div class="col">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <div class="text-muted small">@t.Label</div>
+                    <div class="fs-3 fw-semibold">@t.Value</div>
+                    <div class="small text-muted">@t.Hint</div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <h2 class="h5">Последни кастинги</h2>
+        <ul class="list-group">
+            @foreach (var c in Model.LatestCastings)
+            {
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <span>
+                        <a asp-controller="Castings" asp-action="Details" asp-route-id="@c.Id">@c.Title</a>
+                        <small class="text-muted d-block">@c.Organizer?.FullName</small>
+                    </span>
+                    <a asp-controller="Castings" asp-action="Delete" asp-route-id="@c.Id" class="btn btn-sm btn-outline-danger">Изтрий</a>
+                </li>
+            }
+        </ul>
+    </div>
+    <div class="col-lg-6">
+        <h2 class="h5">Последни проекти</h2>
+        <ul class="list-group">
+            @foreach (var p in Model.LatestProjects)
+            {
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <span>
+                        <a asp-controller="Projects" asp-action="Details" asp-route-id="@p.Id">@p.Title</a>
+                        <small class="text-muted d-block">@p.Owner?.FullName</small>
+                    </span>
+                    <form asp-controller="Projects" asp-action="Delete" asp-route-id="@p.Id" method="post"
+                          onsubmit="return confirm('Да изтрия ли проекта?');">
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Изтрий</button>
+                    </form>
+                </li>
+            }
+        </ul>
+    </div>
+</div>

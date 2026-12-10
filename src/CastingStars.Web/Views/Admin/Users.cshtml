@@ -1,0 +1,73 @@
+@using CastingStars.Data.Constants
+@using CastingStars.Web.Infrastructure
+@model CastingStars.Web.ViewModels.Admin.AdminUsersViewModel
+@{
+    ViewData["Title"] = "Потребители";
+    var me = User.GetUserId();
+}
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-action="Index">Админ панел</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Потребители</li>
+    </ol>
+</nav>
+
+<form method="get" asp-action="Users" class="row g-2 mb-3">
+    <div class="col-md-8">
+        <input type="search" name="search" value="@Model.Search" class="form-control" placeholder="Търси по име или имейл…" maxlength="100" />
+    </div>
+    <div class="col-md-2 d-grid">
+        <button type="submit" class="btn btn-outline-primary">Търси</button>
+    </div>
+</form>
+
+<table class="table table-hover align-middle">
+    <thead>
+        <tr>
+            <th>Име</th>
+            <th>Имейл</th>
+            <th style="width: 12rem">Popularity</th>
+            <th>Роля</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var u in Model.Users)
+        {
+            <tr>
+                <td><a asp-controller="Profile" asp-action="Index" asp-route-id="@u.Id">@u.FullName</a></td>
+                <td>@u.Email</td>
+                <td><partial name="_PopularityBar" model="u.Popularity" /></td>
+                <td>
+                    @if (u.Id == me)
+                    {
+                        <span class="badge bg-dark">@RoleNames.ToDisplay(u.Role)</span>
+                    }
+                    else
+                    {
+                        <form asp-action="ChangeRole" method="post" class="d-flex gap-1">
+                            <input type="hidden" name="id" value="@u.Id" />
+                            <select name="role" class="form-select form-select-sm" aria-label="Роля">
+                                @foreach (var r in UserRoles.All)
+                                {
+                                    <option value="@r" selected="@(r == u.Role)">@RoleNames.ToDisplay(r)</option>
+                                }
+                            </select>
+                            <button type="submit" class="btn btn-sm btn-outline-primary">OK</button>
+                        </form>
+                    }
+                </td>
+                <td class="text-end">
+                    @if (u.Id != me)
+                    {
+                        <form asp-action="DeleteUser" method="post" onsubmit="return confirm('Да изтрия ли потребителя и цялото му съдържание?');">
+                            <input type="hidden" name="id" value="@u.Id" />
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Изтрий</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
