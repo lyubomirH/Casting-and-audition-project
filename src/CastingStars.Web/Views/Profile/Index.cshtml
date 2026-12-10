@@ -1,0 +1,81 @@
+@using CastingStars.Web.Infrastructure
+@model CastingStars.Web.ViewModels.Profile.ProfileViewModel
+@{
+    ViewData["Title"] = Model.User.FullName;
+    var u = Model.User;
+}
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-body text-center">
+                @if (!string.IsNullOrWhiteSpace(u.ProfilePictureUrl))
+                {
+                    <img src="@u.ProfilePictureUrl" alt="Снимка на @u.FullName" class="rounded-circle mb-3 object-fit-cover" width="120" height="120" />
+                }
+                else
+                {
+                    <div class="avatar-placeholder rounded-circle mx-auto mb-3">@(u.FullName.Length > 0 ? u.FullName[..1] : "?")</div>
+                }
+                <h1 class="h4 mb-1">@u.FullName</h1>
+                <span class="badge bg-secondary mb-3">@RoleNames.ToDisplay(u.Role)</span>
+
+                <div class="text-start">
+                    <small class="text-muted">Popularity</small>
+                    <partial name="_PopularityBar" model="u.Popularity" />
+                </div>
+
+                @if (!string.IsNullOrWhiteSpace(u.Bio))
+                {
+                    <p class="mt-3 text-start" style="white-space: pre-line">@u.Bio</p>
+                }
+
+                <p class="small text-muted mt-3 mb-0">Член от @u.CreatedOn.ToLocalTime().ToString("dd.MM.yyyy")</p>
+            </div>
+            @if (Model.IsOwnProfile)
+            {
+                <div class="card-footer bg-transparent d-grid">
+                    <a asp-action="Edit" class="btn btn-outline-secondary">Редактирай профила</a>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="h4 mb-0">Портфолио</h2>
+            @if (Model.IsOwnProfile)
+            {
+                <a asp-controller="Projects" asp-action="Create" class="btn btn-sm btn-primary">+ Нов проект</a>
+            }
+        </div>
+
+        @if (!Model.Projects.Any())
+        {
+            <div class="alert alert-secondary">Все още няма добавени проекти.</div>
+        }
+        @foreach (var p in Model.Projects)
+        {
+            <div class="card mb-3 shadow-sm">
+                <div class="card-body">
+                    <h3 class="h5"><a asp-controller="Projects" asp-action="Details" asp-route-id="@p.Id">@p.Title</a></h3>
+                    <p class="mb-0">@(p.Description.Length > 200 ? p.Description[..200] + "…" : p.Description)</p>
+                </div>
+            </div>
+        }
+
+        @if (u.OrganizedCastings.Any())
+        {
+            <h2 class="h4 mt-4">Публикувани кастинги</h2>
+            <ul class="list-group">
+                @foreach (var c in u.OrganizedCastings.OrderByDescending(c => c.CreatedOn))
+                {
+                    <li class="list-group-item d-flex justify-content-between">
+                        <a asp-controller="Castings" asp-action="Details" asp-route-id="@c.Id">@c.Title</a>
+                        <small class="text-muted">до @c.Deadline.ToLocalTime().ToString("dd.MM.yyyy")</small>
+                    </li>
+                }
+            </ul>
+        }
+    </div>
+</div>

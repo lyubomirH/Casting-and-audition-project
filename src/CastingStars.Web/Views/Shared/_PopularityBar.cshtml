@@ -1,0 +1,7 @@
+@model int
+<div class="d-flex align-items-center gap-2" title="Popularity: @Model / 100">
+    <div class="progress flex-grow-1" style="height: .6rem" role="progressbar" aria-valuenow="@Model" aria-valuemin="0" aria-valuemax="100" aria-label="Popularity">
+        <div class="progress-bar bg-warning" style="width: @Model%"></div>
+    </div>
+    <small class="fw-semibold">@Model</small>
+</div>

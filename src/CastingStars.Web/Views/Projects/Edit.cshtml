@@ -1,0 +1,21 @@
+@model CastingStars.Web.ViewModels.Projects.ProjectFormViewModel
+@{
+    ViewData["Title"] = "Редакция на проект";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <h1 class="h3 mb-3">Редакция на проект</h1>
+        <form asp-action="Edit" method="post" class="card card-body shadow-sm">
+            <partial name="_ProjectForm" model="Model" />
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">Запази</button>
+                <a asp-controller="Profile" asp-action="Index" class="btn btn-outline-secondary">Отказ</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

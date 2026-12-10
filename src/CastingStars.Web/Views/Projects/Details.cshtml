@@ -1,0 +1,30 @@
+@using CastingStars.Web.Infrastructure
+@model CastingStars.Data.Entities.Project
+@{
+    ViewData["Title"] = Model.Title;
+    var canManage = User.IsAdmin() || Model.OwnerId == User.GetUserId();
+}
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h1 class="h3">@Model.Title</h1>
+        <p class="text-muted small">
+            от <a asp-controller="Profile" asp-action="Index" asp-route-id="@Model.OwnerId">@Model.Owner?.FullName</a>
+            · @Model.CreatedOn.ToLocalTime().ToString("dd.MM.yyyy")
+        </p>
+        <p style="white-space: pre-line">@Model.Description</p>
+        @if (!string.IsNullOrWhiteSpace(Model.MediaUrl))
+        {
+            <a href="@Model.MediaUrl" target="_blank" rel="noopener noreferrer nofollow" class="btn btn-outline-primary">Отвори медията ↗</a>
+        }
+    </div>
+    @if (canManage && User.Identity?.IsAuthenticated == true)
+    {
+        <div class="card-footer bg-transparent d-flex gap-2">
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-secondary">Редактирай</a>
+            <form asp-action="Delete" asp-route-id="@Model.Id" method="post" onsubmit="return confirm('Да изтрия ли проекта?');">
+                <button type="submit" class="btn btn-outline-danger">Изтрий</button>
+            </form>
+        </div>
+    }
+</div>
