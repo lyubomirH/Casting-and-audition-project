@@ -1,0 +1,70 @@
+@using CastingStars.Web.Infrastructure
+@model IReadOnlyList<CastingStars.Data.Entities.Audition>
+@{
+    ViewData["Title"] = "Прослушвания";
+    var canEvaluate = User.IsOrganizer() || User.IsAdmin();
+}
+
+<h1 class="h2 mb-3">Прослушвания</h1>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-secondary">Няма насрочени прослушвания.</div>
+}
+else
+{
+    <table class="table table-hover align-middle">
+        <thead>
+            <tr>
+                <th>Дата и час</th>
+                <th>Кастинг</th>
+                <th>Кандидат</th>
+                <th>Място</th>
+                <th>Оценка</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var a in Model)
+            {
+                <tr>
+                    <td>@a.ScheduledOn.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</td>
+                    <td><a asp-controller="Castings" asp-action="Details" asp-route-id="@a.Application?.CastingId">@a.Application?.Casting?.Title</a></td>
+                    <td>@a.Application?.Candidate?.FullName</td>
+                    <td>@a.Location</td>
+                    <td>
+                        @if (a.Score is not null)
+                        {
+                            <span class="badge bg-primary">@a.Score / 10</span>
+                        }
+                        else
+                        {
+                            <span class="text-muted">—</span>
+                        }
+                    </td>
+                    <td class="text-end">
+                        @if (canEvaluate)
+                        {
+                            <a asp-action="Evaluate" asp-route-id="@a.Id" class="btn btn-sm btn-outline-primary">@(a.Score is null ? "Оцени" : "Промени оценка")</a>
+                        }
+                    </td>
+                </tr>
+                @if (!string.IsNullOrWhiteSpace(a.Notes) || !string.IsNullOrWhiteSpace(a.Feedback))
+                {
+                    <tr class="table-light">
+                        <td colspan="6" class="small">
+                            @if (!string.IsNullOrWhiteSpace(a.Notes))
+                            {
+                                <div><strong>Бележки:</strong> @a.Notes</div>
+                            }
+                            @if (!string.IsNullOrWhiteSpace(a.Feedback))
+                            {
+                                <div><strong>Обратна връзка:</strong> @a.Feedback</div>
+                            }
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+}

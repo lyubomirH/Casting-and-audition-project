@@ -1,0 +1,45 @@
+@model CastingStars.Web.ViewModels.Auditions.ScheduleAuditionViewModel
+@{
+    ViewData["Title"] = "Насрочване на прослушване";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <h1 class="h3">Насрочване на прослушване</h1>
+        <p class="text-muted">@Model.CandidateName · @Model.CastingTitle</p>
+
+        <form asp-action="Schedule" method="post" class="card card-body shadow-sm">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+            <input type="hidden" asp-for="ApplicationId" />
+            <input type="hidden" asp-for="CastingId" />
+            <input type="hidden" asp-for="CandidateName" />
+            <input type="hidden" asp-for="CastingTitle" />
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="ScheduledOn" class="form-label"></label>
+                    <input asp-for="ScheduledOn" type="datetime-local" class="form-control" />
+                    <span asp-validation-for="ScheduledOn" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Location" class="form-label"></label>
+                    <input asp-for="Location" class="form-control" />
+                    <span asp-validation-for="Location" class="text-danger small"></span>
+                </div>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Notes" class="form-label"></label>
+                <textarea asp-for="Notes" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="Notes" class="text-danger small"></span>
+            </div>
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">Насрочи</button>
+                <a asp-controller="Applications" asp-action="ForCasting" asp-route-castingId="@Model.CastingId" class="btn btn-outline-secondary">Отказ</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
