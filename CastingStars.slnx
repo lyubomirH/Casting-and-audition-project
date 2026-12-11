@@ -5,4 +5,7 @@
     <Project Path="src/CastingStars.Services/CastingStars.Services.csproj" />
     <Project Path="src/CastingStars.Web/CastingStars.Web.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/CastingStars.Tests/CastingStars.Tests.csproj" />
+  </Folder>
 </Solution>
