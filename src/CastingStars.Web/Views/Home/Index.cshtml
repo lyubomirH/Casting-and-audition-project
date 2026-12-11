@@ -1,8 +1,78 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@model CastingStars.Web.ViewModels.Home.HomeViewModel
+@{
+    ViewData["Title"] = "Начало";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<section class="hero rounded-4 p-5 mb-5 text-white">
+    <h1 class="display-5 fw-bold">CastingStars</h1>
+    <p class="lead col-lg-8">
+        Социална мрежа за таланти и система за управление на кастинги.
+        Изградете дигитално портфолио, кандидатствайте за роли и следете прослушванията си на едно място.
+    </p>
+    <div class="d-flex flex-wrap gap-2">
+        <a asp-controller="Castings" asp-action="Index" class="btn btn-light btn-lg">Разгледай кастингите</a>
+        @if (User.Identity?.IsAuthenticated != true)
+        {
+            <a asp-controller="Account" asp-action="Register" class="btn btn-outline-light btn-lg">Регистрация</a>
+        }
+    </div>
+</section>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <h2 class="h4 mb-0">Активни кастинги</h2>
+            <a asp-controller="Castings" asp-action="Index">Всички →</a>
+        </div>
+        @if (!Model.OpenCastings.Any())
+        {
+            <div class="alert alert-secondary">В момента няма активни кастинги.</div>
+        }
+        <div class="list-group shadow-sm">
+            @foreach (var c in Model.OpenCastings)
+            {
+                <a asp-controller="Castings" asp-action="Details" asp-route-id="@c.Id" class="list-group-item list-group-item-action">
+                    <div class="d-flex justify-content-between">
+                        <strong>@c.Title</strong>
+                        <small class="text-muted">до @c.Deadline.ToLocalTime().ToString("dd.MM.yyyy")</small>
+                    </div>
+                    <small class="text-muted">@(string.IsNullOrEmpty(c.Location) ? "" : c.Location + " · ")@c.Organizer?.FullName</small>
+                </a>
+            }
+        </div>
+
+        <h2 class="h4 mt-5 mb-2">Нови проекти</h2>
+        <div class="row row-cols-1 row-cols-md-3 g-3">
+            @foreach (var p in Model.LatestProjects)
+            {
+                <div class="col">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h3 class="h6"><a asp-controller="Projects" asp-action="Details" asp-route-id="@p.Id">@p.Title</a></h3>
+                            <small class="text-muted">@p.Owner?.FullName</small>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <h2 class="h4 mb-2">Топ таланти</h2>
+        <div class="card shadow-sm">
+            <ul class="list-group list-group-flush">
+                @foreach (var t in Model.TopTalents)
+                {
+                    <li class="list-group-item">
+                        <a asp-controller="Profile" asp-action="Index" asp-route-id="@t.Id">@t.FullName</a>
+                        <partial name="_PopularityBar" model="t.Popularity" />
+                    </li>
+                }
+                @if (!Model.TopTalents.Any())
+                {
+                    <li class="list-group-item text-muted">Все още няма кандидати.</li>
+                }
+            </ul>
+        </div>
+    </div>
 </div>

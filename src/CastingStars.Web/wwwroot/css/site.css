@@ -40,3 +40,15 @@ body {
   color: #fff;
   background: linear-gradient(135deg, #6f42c1, #d63384);
 }
+
+.hero {
+  background: linear-gradient(135deg, #3d1a78 0%, #6f42c1 50%, #d63384 100%);
+}
+
+.footer {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  white-space: nowrap;
+  line-height: 60px;
+}

@@ -71,6 +71,9 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
+// Персонализирани страници за 404, 403 и др.
+app.UseStatusCodePagesWithReExecute("/Home/StatusCode/{0}");
+
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 app.UseRouting();

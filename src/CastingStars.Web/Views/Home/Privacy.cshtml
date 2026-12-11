@@ -1,6 +1,12 @@
-﻿@{
-    ViewData["Title"] = "Privacy Policy";
+@{
+    ViewData["Title"] = "Поверителност";
 }
-<h1>@ViewData["Title"]</h1>
+<h1 class="h2">@ViewData["Title"]</h1>
 
-<p>Use this page to detail your site's privacy policy.</p>
+<p>CastingStars съхранява само данните, необходими за работата на платформата: име, имейл, роля, профилна информация, публикувани проекти, кастинги и кандидатури.</p>
+<ul>
+    <li>Паролите се пазят само като PBKDF2 хеш със сол – никога в чист вид.</li>
+    <li>Сесията се поддържа чрез HttpOnly бисквитка, недостъпна за JavaScript.</li>
+    <li>Всички форми са защитени с AntiForgery токен.</li>
+    <li>Можете да поискате изтриване на акаунта си от администратор.</li>
+</ul>

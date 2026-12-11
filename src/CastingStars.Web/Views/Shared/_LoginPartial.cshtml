@@ -7,7 +7,7 @@
         var role = User.FindFirstValue(ClaimTypes.Role) ?? string.Empty;
         <li class="nav-item">
             <span class="navbar-text me-3">
-                @User.Identity.Name
+                <a asp-controller="Profile" asp-action="Index" class="text-decoration-none">@User.Identity.Name</a>
                 <span class="badge bg-secondary">@RoleNames.ToDisplay(role)</span>
             </span>
         </li>
