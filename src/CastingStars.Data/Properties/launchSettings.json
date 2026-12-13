@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "Profile 1": {
+      "commandName": "Project",
+      "workingDirectory": "C:\\Users\\lyubo\\source\\repos\\Casting-and-audition-project\\src\\CastingStars.Web\\"
+    }
+  }
+}

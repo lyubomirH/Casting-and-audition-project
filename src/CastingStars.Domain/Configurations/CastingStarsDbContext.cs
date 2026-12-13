@@ -1,4 +1,5 @@
-﻿using CastingStars.Data.Entities;
+﻿// CastingStarsDbContext.cs
+using CastingStars.Data.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace CastingStars.Domain;
@@ -17,5 +18,11 @@ public class CastingStarsDbContext : DbContext
     {
         base.OnModelCreating(modelBuilder);
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(CastingStarsDbContext).Assembly);
+
+        modelBuilder.Entity<Application>()
+            .HasOne(a => a.Candidate)
+            .WithMany(u => u.Applications)
+            .HasForeignKey(a => a.CandidateId)
+            .OnDelete(DeleteBehavior.Restrict);
     }
 }
