@@ -1,7 +1,7 @@
 using CastingStars.Data.Entities;
 using Microsoft.EntityFrameworkCore;
 
-namespace CastingStars.Domain;
+namespace CastingStars.Data;
 
 public class CastingStarsDbContext : DbContext
 {

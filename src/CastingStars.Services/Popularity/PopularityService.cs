@@ -1,5 +1,5 @@
 using CastingStars.Data.Constants;
-using CastingStars.Domain;
+using CastingStars.Data;
 using Microsoft.EntityFrameworkCore;
 
 namespace CastingStars.Services.Popularity;

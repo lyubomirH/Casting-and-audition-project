@@ -1,6 +1,6 @@
 using CastingStars.Data.Constants;
 using CastingStars.Data.Entities;
-using CastingStars.Domain;
+using CastingStars.Data;
 using CastingStars.Domain.Security;
 using CastingStars.Services.Common;
 using Microsoft.EntityFrameworkCore;

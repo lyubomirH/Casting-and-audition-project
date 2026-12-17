@@ -1,5 +1,5 @@
 using CastingStars.Data.Seed;
-using CastingStars.Domain;
+using CastingStars.Data;
 using CastingStars.Domain.Security;
 using CastingStars.Services;
 using Microsoft.AspNetCore.Authentication.Cookies;

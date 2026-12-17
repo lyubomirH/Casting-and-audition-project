@@ -2,7 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace CastingStars.Domain.Configurations;
+namespace CastingStars.Data.Configurations;
 
 public class UserConfiguration : IEntityTypeConfiguration<User>
 {

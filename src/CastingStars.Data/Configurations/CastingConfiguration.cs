@@ -2,7 +2,7 @@ using CastingStars.Data.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace CastingStars.Domain.Configurations;
+namespace CastingStars.Data.Configurations;
 
 public class CastingConfiguration : IEntityTypeConfiguration<Casting>
 {

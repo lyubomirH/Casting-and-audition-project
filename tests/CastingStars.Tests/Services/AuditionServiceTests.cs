@@ -1,5 +1,5 @@
 using CastingStars.Data.Constants;
-using CastingStars.Domain;
+using CastingStars.Data;
 using CastingStars.Services.Auditions;
 using CastingStars.Services.Models;
 using CastingStars.Services.Popularity;

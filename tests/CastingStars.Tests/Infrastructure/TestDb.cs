@@ -1,6 +1,6 @@
 using CastingStars.Data.Constants;
 using CastingStars.Data.Entities;
-using CastingStars.Domain;
+using CastingStars.Data;
 using Microsoft.EntityFrameworkCore;
 
 namespace CastingStars.Tests.Infrastructure;

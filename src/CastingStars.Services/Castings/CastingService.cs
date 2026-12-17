@@ -1,5 +1,5 @@
 using CastingStars.Data.Entities;
-using CastingStars.Domain;
+using CastingStars.Data;
 using CastingStars.Services.Common;
 using CastingStars.Services.Models;
 using Microsoft.EntityFrameworkCore;
