@@ -20,7 +20,7 @@ public class ApplicationConfiguration : IEntityTypeConfiguration<Application>
             .HasForeignKey(a => a.CastingId)
             .OnDelete(DeleteBehavior.Cascade);
 
-        // Restrict to avoid multiple cascade paths (User -> Casting -> Application).
+        // Restrict to avoid multiple cascade paths (ApplicationUser -> Casting -> Application).
         builder.HasOne(a => a.Candidate)
             .WithMany(u => u.Applications)
             .HasForeignKey(a => a.CandidateId)

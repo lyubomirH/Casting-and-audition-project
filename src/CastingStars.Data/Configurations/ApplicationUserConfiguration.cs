@@ -1,18 +1,16 @@
-﻿using CastingStars.Data.Entities;
+using CastingStars.Data.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace CastingStars.Data.Configurations;
 
-public class UserConfiguration : IEntityTypeConfiguration<User>
+public class ApplicationUserConfiguration : IEntityTypeConfiguration<ApplicationUser>
 {
-    public void Configure(EntityTypeBuilder<User> builder)
+    public void Configure(EntityTypeBuilder<ApplicationUser> builder)
     {
-        builder.HasKey(u => u.Id);
         builder.Property(u => u.FullName).IsRequired().HasMaxLength(120);
-        builder.Property(u => u.Email).IsRequired().HasMaxLength(200);
-        builder.HasIndex(u => u.Email).IsUnique();
-        builder.Property(u => u.Role).IsRequired().HasMaxLength(20);
+        builder.Property(u => u.Bio).HasMaxLength(1000);
+        builder.Property(u => u.ProfilePictureUrl).HasMaxLength(500);
 
         // Popularity: default 0, range 0..100
         builder.Property(u => u.Popularity).HasDefaultValue(0);

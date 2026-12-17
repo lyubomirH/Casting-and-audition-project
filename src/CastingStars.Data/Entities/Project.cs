@@ -9,7 +9,7 @@ public class Project
     public string Title { get; set; } = string.Empty;
     public string Description { get; set; } = string.Empty;
     public string MediaUrl { get; set; } = string.Empty;
-    public int OwnerId { get; set; }
-    public User? Owner { get; set; }
+    public string OwnerId { get; set; } = string.Empty;
+    public ApplicationUser? Owner { get; set; }
     public DateTime CreatedOn { get; set; } = DateTime.UtcNow;
 }

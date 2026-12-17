@@ -1,21 +1,20 @@
-﻿namespace CastingStars.Data.Entities;
+using Microsoft.AspNetCore.Identity;
+
+namespace CastingStars.Data.Entities;
 
 /// <summary>
-/// A platform user. The role determines access,
+/// A platform user based on ASP.NET Core Identity.
+/// Roles are stored in the Identity role tables (see <see cref="Constants.UserRoles"/>),
 /// and Popularity measures engagement in the community.
 /// </summary>
-public class User
+public class ApplicationUser : IdentityUser
 {
-    public int Id { get; set; }
     public string FullName { get; set; } = string.Empty;
-    public string Email { get; set; } = string.Empty;
-    public string PasswordHash { get; set; } = string.Empty;
-    public string Role { get; set; } = Constants.UserRoles.Candidate;
     public string Bio { get; set; } = string.Empty;
     public string ProfilePictureUrl { get; set; } = string.Empty;
 
     /// <summary>Popularity metric (0..100).</summary>
-    public int Popularity { get; set; } = 0;
+    public int Popularity { get; set; }
 
     public DateTime CreatedOn { get; set; } = DateTime.UtcNow;
 
