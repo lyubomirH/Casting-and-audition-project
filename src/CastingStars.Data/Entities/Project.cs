@@ -2,7 +2,7 @@
 
 namespace CastingStars.Data.Entities;
 
-/// <summary>Творчески проект, публикуван от потребител.</summary>
+/// <summary>A creative project published by a user.</summary>
 public class Project
 {
     public int Id { get; set; }

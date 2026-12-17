@@ -6,10 +6,10 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CastingStars.Data.Seed;
 
-/// <summary>Начални (демонстрационни) данни за трите роли.</summary>
+/// <summary>Initial (demo) data for the three roles.</summary>
 public static class DbSeeder
 {
-    /// <summary>Парола на всички демонстрационни акаунти.</summary>
+    /// <summary>Password of all demo accounts.</summary>
     public const string DemoPassword = "Demo123!";
 
     private const string LegacySeedHash = "SEED_HASH";
@@ -57,8 +57,8 @@ public static class DbSeeder
     }
 
     /// <summary>
-    /// Акаунтите от Етап 1 бяха създадени с фиктивен хеш.
-    /// Заменяме го с реален хеш на демо паролата, за да може да се влиза с тях.
+    /// The Stage 1 accounts were created with a placeholder hash.
+    /// Replace it with a real hash of the demo password so they can sign in.
     /// </summary>
     private static async Task FixLegacyPasswordsAsync(CastingStarsDbContext context, IPasswordHasher hasher)
     {

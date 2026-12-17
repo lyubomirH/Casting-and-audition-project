@@ -1,6 +1,6 @@
 namespace CastingStars.Data.Constants;
 
-/// <summary>Имена на потребителските роли в системата.</summary>
+/// <summary>Names of the user roles in the system.</summary>
 public static class UserRoles
 {
     public const string Candidate = "Candidate";

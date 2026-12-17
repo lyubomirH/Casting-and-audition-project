@@ -14,7 +14,7 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
         builder.HasIndex(u => u.Email).IsUnique();
         builder.Property(u => u.Role).IsRequired().HasMaxLength(20);
 
-        // Popularity: default 0, в диапазон 0..100
+        // Popularity: default 0, range 0..100
         builder.Property(u => u.Popularity).HasDefaultValue(0);
         builder.ToTable(t => t.HasCheckConstraint("CK_User_Popularity", "[Popularity] >= 0 AND [Popularity] <= 100"));
     }

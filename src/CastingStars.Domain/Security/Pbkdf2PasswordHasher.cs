@@ -3,8 +3,8 @@ using System.Security.Cryptography;
 namespace CastingStars.Domain.Security;
 
 /// <summary>
-/// PBKDF2 (HMAC-SHA256) хеширане на пароли със случайна сол.
-/// Формат на резултата: {итерации}.{сол Base64}.{хеш Base64}
+/// PBKDF2 (HMAC-SHA256) password hashing with a random salt.
+/// Result format: {iterations}.{salt Base64}.{hash Base64}
 /// </summary>
 public class Pbkdf2PasswordHasher : IPasswordHasher
 {

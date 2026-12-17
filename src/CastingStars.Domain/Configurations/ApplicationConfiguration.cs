@@ -12,7 +12,7 @@ public class ApplicationConfiguration : IEntityTypeConfiguration<Application>
         builder.Property(a => a.CoverLetter).HasMaxLength(2000);
         builder.Property(a => a.Status).IsRequired().HasMaxLength(20);
 
-        // Един кандидат може да кандидатства само веднъж по даден кастинг.
+        // A candidate can apply to a given casting only once.
         builder.HasIndex(a => new { a.CastingId, a.CandidateId }).IsUnique();
 
         builder.HasOne(a => a.Casting)
@@ -20,7 +20,7 @@ public class ApplicationConfiguration : IEntityTypeConfiguration<Application>
             .HasForeignKey(a => a.CastingId)
             .OnDelete(DeleteBehavior.Cascade);
 
-        // Restrict, за да се избегнат множество каскадни пътища (User -> Casting -> Application).
+        // Restrict to avoid multiple cascade paths (User -> Casting -> Application).
         builder.HasOne(a => a.Candidate)
             .WithMany(u => u.Applications)
             .HasForeignKey(a => a.CandidateId)

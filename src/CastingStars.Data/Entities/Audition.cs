@@ -1,6 +1,6 @@
 namespace CastingStars.Data.Entities;
 
-/// <summary>Насрочено прослушване по кандидатура.</summary>
+/// <summary>An audition scheduled for an application.</summary>
 public class Audition
 {
     public int Id { get; set; }
@@ -10,9 +10,9 @@ public class Audition
     public string Location { get; set; } = string.Empty;
     public string Notes { get; set; } = string.Empty;
 
-    /// <summary>Оценка от организатора след прослушването (1..10), null ако още не е оценено.</summary>
+    /// <summary>Organizer's score after the audition (1..10); null until evaluated.</summary>
     public int? Score { get; set; }
 
-    /// <summary>Обратна връзка към кандидата.</summary>
+    /// <summary>Feedback for the candidate.</summary>
     public string Feedback { get; set; } = string.Empty;
 }

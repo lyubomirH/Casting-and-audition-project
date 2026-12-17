@@ -1,8 +1,8 @@
 ﻿namespace CastingStars.Data.Entities;
 
 /// <summary>
-/// Потребител на платформата. Ролята определя достъпа,
-/// а Popularity е метрика за ангажираност в общността.
+/// A platform user. The role determines access,
+/// and Popularity measures engagement in the community.
 /// </summary>
 public class User
 {
@@ -14,7 +14,7 @@ public class User
     public string Bio { get; set; } = string.Empty;
     public string ProfilePictureUrl { get; set; } = string.Empty;
 
-    /// <summary>Метрика за популярност (0..100).</summary>
+    /// <summary>Popularity metric (0..100).</summary>
     public int Popularity { get; set; } = 0;
 
     public DateTime CreatedOn { get; set; } = DateTime.UtcNow;

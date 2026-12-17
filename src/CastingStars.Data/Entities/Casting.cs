@@ -2,7 +2,7 @@ using CastingStars.Data.Entities;
 
 namespace CastingStars.Data.Entities;
 
-/// <summary>Кастинг, публикуван от организатор.</summary>
+/// <summary>A casting call published by an organizer.</summary>
 public class Casting
 {
     public int Id { get; set; }
@@ -16,6 +16,6 @@ public class Casting
     public DateTime CreatedOn { get; set; } = DateTime.UtcNow;
     public ICollection<Application> Applications { get; set; } = new List<Application>();
 
-    /// <summary>Кастингът приема кандидатури, докато крайният срок не е изтекъл.</summary>
+    /// <summary>The casting accepts applications until its deadline has passed.</summary>
     public bool IsOpen(DateTime utcNow) => Deadline >= utcNow;
 }

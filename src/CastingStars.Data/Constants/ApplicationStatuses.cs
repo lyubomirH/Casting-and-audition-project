@@ -1,6 +1,6 @@
 namespace CastingStars.Data.Constants;
 
-/// <summary>Възможни статуси на кандидатура.</summary>
+/// <summary>Possible application statuses.</summary>
 public static class ApplicationStatuses
 {
     public const string Pending = "Pending";

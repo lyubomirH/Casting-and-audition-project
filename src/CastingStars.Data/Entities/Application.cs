@@ -2,7 +2,7 @@
 
 namespace CastingStars.Data.Entities;
 
-/// <summary>Кандидатура на кандидат по даден кастинг.</summary>
+/// <summary>A candidate's application for a casting.</summary>
 public class Application
 {
     public int Id { get; set; }

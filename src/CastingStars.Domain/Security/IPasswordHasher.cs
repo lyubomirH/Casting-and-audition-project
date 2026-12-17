@@ -1,6 +1,6 @@
 namespace CastingStars.Domain.Security;
 
-/// <summary>Хеширане и проверка на пароли.</summary>
+/// <summary>Password hashing and verification.</summary>
 public interface IPasswordHasher
 {
     string Hash(string password);

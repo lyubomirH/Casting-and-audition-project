@@ -17,7 +17,7 @@ public class CastingStarsDbContext : DbContext
     {
         base.OnModelCreating(modelBuilder);
 
-        // Всички IEntityTypeConfiguration<T> класове от папка Configurations.
+        // Applies all IEntityTypeConfiguration<T> classes from the Configurations folder.
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(CastingStarsDbContext).Assembly);
     }
 }
