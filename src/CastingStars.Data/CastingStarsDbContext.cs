@@ -22,7 +22,7 @@ public class CastingStarsDbContext : IdentityDbContext<ApplicationUser>
         // Identity tables must be configured first.
         base.OnModelCreating(modelBuilder);
 
-        // Applies all IEntityTypeConfiguration<T> classes from the Configurations folder.
+        // Applies all IEntityTypeConfiguration<T> classes (the Configurations and Seed folders).
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(CastingStarsDbContext).Assembly);
     }
 }
