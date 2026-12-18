@@ -20,7 +20,7 @@ public class ApplicationService : IApplicationService
         _time = time;
     }
 
-    public async Task<ServiceResult<Application>> ApplyAsync(int castingId, int candidateId, string coverLetter)
+    public async Task<ServiceResult<Application>> ApplyAsync(int castingId, string candidateId, string coverLetter)
     {
         var casting = await _db.Castings.FindAsync(castingId);
         if (casting is null) return ServiceResult<Application>.Failure("Кастингът не е намерен.");
@@ -51,7 +51,7 @@ public class ApplicationService : IApplicationService
         return ServiceResult<Application>.Success(application);
     }
 
-    public async Task<IReadOnlyList<Application>> GetByCandidateAsync(int candidateId) =>
+    public async Task<IReadOnlyList<Application>> GetByCandidateAsync(string candidateId) =>
         await _db.Applications
             .AsNoTracking()
             .Include(a => a.Casting)
@@ -60,7 +60,7 @@ public class ApplicationService : IApplicationService
             .OrderByDescending(a => a.AppliedOn)
             .ToListAsync();
 
-    public async Task<ServiceResult<IReadOnlyList<Application>>> GetByCastingAsync(int castingId, int userId, bool isAdmin)
+    public async Task<ServiceResult<IReadOnlyList<Application>>> GetByCastingAsync(int castingId, string userId, bool isAdmin)
     {
         var casting = await _db.Castings.AsNoTracking().FirstOrDefaultAsync(c => c.Id == castingId);
         if (casting is null) return ServiceResult<IReadOnlyList<Application>>.Failure("Кастингът не е намерен.");
@@ -87,7 +87,7 @@ public class ApplicationService : IApplicationService
             .Include(a => a.Audition)
             .FirstOrDefaultAsync(a => a.Id == id);
 
-    public async Task<ServiceResult> ChangeStatusAsync(int applicationId, int userId, bool isAdmin, string status)
+    public async Task<ServiceResult> ChangeStatusAsync(int applicationId, string userId, bool isAdmin, string status)
     {
         if (!ApplicationStatuses.All.Contains(status)) return ServiceResult.Failure("Невалиден статус.");
 
@@ -105,7 +105,7 @@ public class ApplicationService : IApplicationService
         return ServiceResult.Success();
     }
 
-    public async Task<ServiceResult> WithdrawAsync(int applicationId, int candidateId)
+    public async Task<ServiceResult> WithdrawAsync(int applicationId, string candidateId)
     {
         var application = await _db.Applications
             .Include(a => a.Casting)

@@ -28,7 +28,7 @@ public class ProjectService : IProjectService
             .Take(count)
             .ToListAsync();
 
-    public async Task<IReadOnlyList<Project>> GetByOwnerAsync(int ownerId) =>
+    public async Task<IReadOnlyList<Project>> GetByOwnerAsync(string ownerId) =>
         await _db.Projects
             .AsNoTracking()
             .Where(p => p.OwnerId == ownerId)
@@ -38,7 +38,7 @@ public class ProjectService : IProjectService
     public Task<Project?> GetByIdAsync(int id) =>
         _db.Projects.AsNoTracking().Include(p => p.Owner).FirstOrDefaultAsync(p => p.Id == id);
 
-    public async Task<ServiceResult<Project>> CreateAsync(int ownerId, ProjectInput input)
+    public async Task<ServiceResult<Project>> CreateAsync(string ownerId, ProjectInput input)
     {
         var error = Validate(input);
         if (error is not null) return ServiceResult<Project>.Failure(error);
@@ -52,7 +52,7 @@ public class ProjectService : IProjectService
         return ServiceResult<Project>.Success(project);
     }
 
-    public async Task<ServiceResult> UpdateAsync(int projectId, int userId, bool isAdmin, ProjectInput input)
+    public async Task<ServiceResult> UpdateAsync(int projectId, string userId, bool isAdmin, ProjectInput input)
     {
         var project = await _db.Projects.FindAsync(projectId);
         if (project is null) return ServiceResult.Failure("Проектът не е намерен.");
@@ -66,7 +66,7 @@ public class ProjectService : IProjectService
         return ServiceResult.Success();
     }
 
-    public async Task<ServiceResult> DeleteAsync(int projectId, int userId, bool isAdmin)
+    public async Task<ServiceResult> DeleteAsync(int projectId, string userId, bool isAdmin)
     {
         var project = await _db.Projects.FindAsync(projectId);
         if (project is null) return ServiceResult.Failure("Проектът не е намерен.");

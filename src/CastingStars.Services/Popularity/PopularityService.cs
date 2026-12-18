@@ -1,5 +1,6 @@
 using CastingStars.Data.Constants;
 using CastingStars.Data;
+using CastingStars.Services.Users;
 using Microsoft.EntityFrameworkCore;
 
 namespace CastingStars.Services.Popularity;
@@ -10,7 +11,7 @@ public class PopularityService : IPopularityService
 
     public PopularityService(CastingStarsDbContext db) => _db = db;
 
-    public async Task<int> RecalculateAsync(int userId)
+    public async Task<int> RecalculateAsync(string userId)
     {
         var user = await _db.Users.FindAsync(userId);
         if (user is null) return 0;
@@ -26,7 +27,8 @@ public class PopularityService : IPopularityService
             OrganizedCastings: await _db.Castings.CountAsync(c => c.OrganizerId == userId),
             ReceivedApplications: await _db.Applications.CountAsync(a => a.Casting!.OrganizerId == userId));
 
-        user.Popularity = PopularityCalculator.Calculate(user.Role, stats);
+        var role = await _db.GetRoleAsync(userId) ?? string.Empty;
+        user.Popularity = PopularityCalculator.Calculate(role, stats);
         await _db.SaveChangesAsync();
         return user.Popularity;
     }

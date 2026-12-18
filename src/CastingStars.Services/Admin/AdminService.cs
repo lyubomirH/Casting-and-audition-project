@@ -1,6 +1,7 @@
 using CastingStars.Data.Constants;
 using CastingStars.Data;
 using CastingStars.Services.Popularity;
+using CastingStars.Services.Users;
 using Microsoft.EntityFrameworkCore;
 
 namespace CastingStars.Services.Admin;
@@ -23,8 +24,8 @@ public class AdminService : IAdminService
         var now = _time.GetUtcNow().UtcDateTime;
         return new PlatformStatistics(
             Users: await _db.Users.CountAsync(),
-            Candidates: await _db.Users.CountAsync(u => u.Role == UserRoles.Candidate),
-            Organizers: await _db.Users.CountAsync(u => u.Role == UserRoles.Organizer),
+            Candidates: await _db.UserIdsInRole(UserRoles.Candidate).CountAsync(),
+            Organizers: await _db.UserIdsInRole(UserRoles.Organizer).CountAsync(),
             Castings: await _db.Castings.CountAsync(),
             OpenCastings: await _db.Castings.CountAsync(c => c.Deadline >= now),
             Applications: await _db.Applications.CountAsync(),

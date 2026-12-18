@@ -1,5 +1,3 @@
-using CastingStars.Domain.Security;
-using CastingStars.Services.Accounts;
 using CastingStars.Services.Admin;
 using CastingStars.Services.Applications;
 using CastingStars.Services.Auditions;
@@ -17,10 +15,8 @@ public static class ServiceCollectionExtensions
     public static IServiceCollection AddCastingStarsServices(this IServiceCollection services)
     {
         services.AddSingleton(TimeProvider.System);
-        services.AddSingleton<IPasswordHasher, Pbkdf2PasswordHasher>();
 
         services.AddScoped<IPopularityService, PopularityService>();
-        services.AddScoped<IAccountService, AccountService>();
         services.AddScoped<ICastingService, CastingService>();
         services.AddScoped<IApplicationService, ApplicationService>();
         services.AddScoped<IAuditionService, AuditionService>();

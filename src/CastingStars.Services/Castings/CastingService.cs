@@ -47,7 +47,7 @@ public class CastingService : ICastingService
         return await query.OrderBy(c => c.Deadline).ToListAsync();
     }
 
-    public async Task<IReadOnlyList<Casting>> GetByOrganizerAsync(int organizerId) =>
+    public async Task<IReadOnlyList<Casting>> GetByOrganizerAsync(string organizerId) =>
         await _db.Castings
             .AsNoTracking()
             .Include(c => c.Applications)
@@ -62,7 +62,7 @@ public class CastingService : ICastingService
             .Include(c => c.Applications)
             .FirstOrDefaultAsync(c => c.Id == id);
 
-    public async Task<ServiceResult<Casting>> CreateAsync(int organizerId, CastingInput input)
+    public async Task<ServiceResult<Casting>> CreateAsync(string organizerId, CastingInput input)
     {
         var error = Validate(input);
         if (error is not null) return ServiceResult<Casting>.Failure(error);
@@ -79,7 +79,7 @@ public class CastingService : ICastingService
         return ServiceResult<Casting>.Success(casting);
     }
 
-    public async Task<ServiceResult> UpdateAsync(int castingId, int userId, bool isAdmin, CastingInput input)
+    public async Task<ServiceResult> UpdateAsync(int castingId, string userId, bool isAdmin, CastingInput input)
     {
         var casting = await _db.Castings.FindAsync(castingId);
         if (casting is null) return ServiceResult.Failure("Кастингът не е намерен.");
@@ -94,7 +94,7 @@ public class CastingService : ICastingService
         return ServiceResult.Success();
     }
 
-    public async Task<ServiceResult> DeleteAsync(int castingId, int userId, bool isAdmin)
+    public async Task<ServiceResult> DeleteAsync(int castingId, string userId, bool isAdmin)
     {
         var casting = await _db.Castings.FindAsync(castingId);
         if (casting is null) return ServiceResult.Failure("Кастингът не е намерен.");

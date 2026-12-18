@@ -24,7 +24,7 @@ public class AuditionService : IAuditionService
         _time = time;
     }
 
-    public async Task<ServiceResult<Audition>> ScheduleAsync(int applicationId, int userId, bool isAdmin, AuditionInput input)
+    public async Task<ServiceResult<Audition>> ScheduleAsync(int applicationId, string userId, bool isAdmin, AuditionInput input)
     {
         var application = await _db.Applications
             .Include(a => a.Casting)
@@ -55,13 +55,13 @@ public class AuditionService : IAuditionService
         return ServiceResult<Audition>.Success(audition);
     }
 
-    public async Task<IReadOnlyList<Audition>> GetForCandidateAsync(int candidateId) =>
+    public async Task<IReadOnlyList<Audition>> GetForCandidateAsync(string candidateId) =>
         await BaseQuery()
             .Where(a => a.Application!.CandidateId == candidateId)
             .OrderBy(a => a.ScheduledOn)
             .ToListAsync();
 
-    public async Task<IReadOnlyList<Audition>> GetForOrganizerAsync(int organizerId) =>
+    public async Task<IReadOnlyList<Audition>> GetForOrganizerAsync(string organizerId) =>
         await BaseQuery()
             .Where(a => a.Application!.Casting!.OrganizerId == organizerId)
             .OrderBy(a => a.ScheduledOn)
@@ -73,7 +73,7 @@ public class AuditionService : IAuditionService
     public Task<Audition?> GetByIdAsync(int id) =>
         BaseQuery().FirstOrDefaultAsync(a => a.Id == id);
 
-    public async Task<ServiceResult> EvaluateAsync(int auditionId, int userId, bool isAdmin, int score, string feedback)
+    public async Task<ServiceResult> EvaluateAsync(int auditionId, string userId, bool isAdmin, int score, string feedback)
     {
         if (score < MinScore || score > MaxScore)
             return ServiceResult.Failure($"Оценката трябва да е между {MinScore} и {MaxScore}.");

@@ -6,10 +6,10 @@ namespace CastingStars.Services.Auditions;
 
 public interface IAuditionService
 {
-    Task<ServiceResult<Audition>> ScheduleAsync(int applicationId, int userId, bool isAdmin, AuditionInput input);
-    Task<IReadOnlyList<Audition>> GetForCandidateAsync(int candidateId);
-    Task<IReadOnlyList<Audition>> GetForOrganizerAsync(int organizerId);
+    Task<ServiceResult<Audition>> ScheduleAsync(int applicationId, string userId, bool isAdmin, AuditionInput input);
+    Task<IReadOnlyList<Audition>> GetForCandidateAsync(string candidateId);
+    Task<IReadOnlyList<Audition>> GetForOrganizerAsync(string organizerId);
     Task<IReadOnlyList<Audition>> GetAllAsync();
     Task<Audition?> GetByIdAsync(int id);
-    Task<ServiceResult> EvaluateAsync(int auditionId, int userId, bool isAdmin, int score, string feedback);
+    Task<ServiceResult> EvaluateAsync(int auditionId, string userId, bool isAdmin, int score, string feedback);
 }
