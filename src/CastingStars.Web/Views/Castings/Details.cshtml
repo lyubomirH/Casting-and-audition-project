@@ -50,7 +50,7 @@
     else if (open && User.Identity?.IsAuthenticated != true)
     {
         <div class="card-footer bg-transparent">
-            <a asp-controller="Account" asp-action="Login" asp-route-returnUrl="/Castings/Details/@Model.Id" class="btn btn-primary">Влез, за да кандидатстваш</a>
+            <a asp-area="Identity" asp-page="/Account/Login" asp-route-returnUrl="/Castings/Details/@Model.Id" class="btn btn-primary">Влез, за да кандидатстваш</a>
         </div>
     }
 

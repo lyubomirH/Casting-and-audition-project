@@ -13,7 +13,7 @@
         <a asp-controller="Castings" asp-action="Index" class="btn btn-light btn-lg">Разгледай кастингите</a>
         @if (User.Identity?.IsAuthenticated != true)
         {
-            <a asp-controller="Account" asp-action="Register" class="btn btn-outline-light btn-lg">Регистрация</a>
+            <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-outline-light btn-lg">Регистрация</a>
         }
     </div>
 </section>

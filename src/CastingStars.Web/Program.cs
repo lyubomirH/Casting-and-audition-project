@@ -1,8 +1,8 @@
-using CastingStars.Data.Seed;
 using CastingStars.Data;
-using CastingStars.Domain.Security;
+using CastingStars.Data.Entities;
 using CastingStars.Services;
-using Microsoft.AspNetCore.Authentication.Cookies;
+using CastingStars.Web.Infrastructure;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.WebEncoders;
@@ -16,6 +16,9 @@ builder.Services.AddControllersWithViews(options =>
 {
     options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
 });
+
+// Razor Pages – нужни за готовите страници на ASP.NET Core Identity (/Identity/Account/...).
+builder.Services.AddRazorPages();
 
 // Кирилицата да се извежда като текст, а не като HTML entities (Razor пак енкодира опасните символи).
 builder.Services.Configure<WebEncoderOptions>(options =>
@@ -32,28 +35,40 @@ builder.Services.AddDbContext<CastingStarsDbContext>(options =>
         options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
 });
 
+// ASP.NET Core Identity с готовия потребителски интерфейс (вход, регистрация, управление на акаунта).
+builder.Services
+    .AddDefaultIdentity<ApplicationUser>(options =>
+    {
+        options.SignIn.RequireConfirmedAccount = false;
+        options.User.RequireUniqueEmail = true;
+        options.Password.RequiredLength = 6;
+        options.Lockout.MaxFailedAccessAttempts = 5;
+    })
+    .AddRoles<IdentityRole>()
+    .AddUserManager<CastingStarsUserManager>()
+    .AddEntityFrameworkStores<CastingStarsDbContext>();
+
+// Бисквитката за вход: HttpOnly, SameSite, Secure при HTTPS.
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.ExpireTimeSpan = TimeSpan.FromDays(7);
+    options.SlidingExpiration = true;
+    options.Cookie.Name = "CastingStars.Auth";
+    options.Cookie.HttpOnly = true;
+    options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
+    options.Cookie.SameSite = SameSiteMode.Lax;
+});
+
+// При смяна на роля от администратора бисквитката на потребителя се опреснява до минута.
+builder.Services.Configure<SecurityStampValidatorOptions>(options =>
+    options.ValidationInterval = TimeSpan.FromMinutes(1));
+
 // Бизнес слой (CastingStars.Services).
 builder.Services.AddCastingStarsServices();
 
-// Автентикация с бисквитки (HttpOnly, Secure, SameSite).
-builder.Services
-    .AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
-    .AddCookie(options =>
-    {
-        options.LoginPath = "/Account/Login";
-        options.LogoutPath = "/Account/Logout";
-        options.AccessDeniedPath = "/Account/AccessDenied";
-        options.ExpireTimeSpan = TimeSpan.FromDays(7);
-        options.SlidingExpiration = true;
-        options.Cookie.Name = "CastingStars.Auth";
-        options.Cookie.HttpOnly = true;
-        options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
-        options.Cookie.SameSite = SameSiteMode.Lax;
-    });
-builder.Services.AddAuthorization();
-
 var app = builder.Build();
 
+// Схемата и началните данни (папка Seed) идват от миграциите в CastingStars.Data.
 if (app.Environment.IsDevelopment() || useInMemory)
 {
     using var scope = app.Services.CreateScope();
@@ -62,7 +77,6 @@ if (app.Environment.IsDevelopment() || useInMemory)
         await db.Database.EnsureCreatedAsync();
     else
         await db.Database.MigrateAsync();
-    await DbSeeder.SeedAsync(db, scope.ServiceProvider.GetRequiredService<IPasswordHasher>());
 }
 
 if (!app.Environment.IsDevelopment())
@@ -83,6 +97,7 @@ app.UseAuthorization();
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
+app.MapRazorPages();
 
 app.Run();
 

@@ -7,12 +7,15 @@
         var role = User.FindFirstValue(ClaimTypes.Role) ?? string.Empty;
         <li class="nav-item">
             <span class="navbar-text me-3">
-                <a asp-controller="Profile" asp-action="Index" class="text-decoration-none">@User.Identity.Name</a>
+                <a asp-area="" asp-controller="Profile" asp-action="Index" class="text-decoration-none">@User.Identity.Name</a>
                 <span class="badge bg-secondary">@RoleNames.ToDisplay(role)</span>
             </span>
         </li>
         <li class="nav-item">
-            <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+            <a class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Manage/Index">Акаунт</a>
+        </li>
+        <li class="nav-item">
+            <form asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="/" method="post" class="d-inline">
                 <button type="submit" class="btn btn-link nav-link text-dark">Изход</button>
             </form>
         </li>
@@ -20,10 +23,10 @@
     else
     {
         <li class="nav-item">
-            <a class="nav-link text-dark" asp-controller="Account" asp-action="Login">Вход</a>
+            <a class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Login">Вход</a>
         </li>
         <li class="nav-item">
-            <a class="nav-link text-dark" asp-controller="Account" asp-action="Register">Регистрация</a>
+            <a class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Register">Регистрация</a>
         </li>
     }
 </ul>
