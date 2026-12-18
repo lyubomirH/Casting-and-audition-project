@@ -18,7 +18,7 @@
                     <div class="avatar-placeholder rounded-circle mx-auto mb-3">@(u.FullName.Length > 0 ? u.FullName[..1] : "?")</div>
                 }
                 <h1 class="h4 mb-1">@u.FullName</h1>
-                <span class="badge bg-secondary mb-3">@RoleNames.ToDisplay(u.Role)</span>
+                <span class="badge bg-secondary mb-3">@RoleNames.ToDisplay(Model.Role)</span>
 
                 <div class="text-start">
                     <small class="text-muted">Popularity</small>

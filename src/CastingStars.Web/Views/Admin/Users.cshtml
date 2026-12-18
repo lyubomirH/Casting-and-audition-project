@@ -33,8 +33,9 @@
         </tr>
     </thead>
     <tbody>
-        @foreach (var u in Model.Users)
+        @foreach (var item in Model.Users)
         {
+            var u = item.User;
             <tr>
                 <td><a asp-controller="Profile" asp-action="Index" asp-route-id="@u.Id">@u.FullName</a></td>
                 <td>@u.Email</td>
@@ -42,7 +43,7 @@
                 <td>
                     @if (u.Id == me)
                     {
-                        <span class="badge bg-dark">@RoleNames.ToDisplay(u.Role)</span>
+                        <span class="badge bg-dark">@RoleNames.ToDisplay(item.Role)</span>
                     }
                     else
                     {
@@ -51,7 +52,7 @@
                             <select name="role" class="form-select form-select-sm" aria-label="Роля">
                                 @foreach (var r in UserRoles.All)
                                 {
-                                    <option value="@r" selected="@(r == u.Role)">@RoleNames.ToDisplay(r)</option>
+                                    <option value="@r" selected="@(r == item.Role)">@RoleNames.ToDisplay(r)</option>
                                 }
                             </select>
                             <button type="submit" class="btn btn-sm btn-outline-primary">OK</button>

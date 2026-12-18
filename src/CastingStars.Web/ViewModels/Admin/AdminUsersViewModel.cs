@@ -1,9 +1,9 @@
-using CastingStars.Data.Entities;
+using CastingStars.Services.Users;
 
 namespace CastingStars.Web.ViewModels.Admin;
 
 public class AdminUsersViewModel
 {
     public string? Search { get; set; }
-    public IReadOnlyList<User> Users { get; set; } = Array.Empty<User>();
+    public IReadOnlyList<UserWithRole> Users { get; set; } = Array.Empty<UserWithRole>();
 }

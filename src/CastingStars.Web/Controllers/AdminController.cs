@@ -42,7 +42,7 @@ public class AdminController : Controller
         View(new AdminUsersViewModel { Search = search, Users = await _users.GetAllAsync(search) });
 
     [HttpPost]
-    public async Task<IActionResult> ChangeRole(int id, string role)
+    public async Task<IActionResult> ChangeRole(string id, string role)
     {
         var result = await _users.ChangeRoleAsync(id, role, User.GetUserId());
         TempData[result.Succeeded ? "Success" : "Error"] = result.Succeeded ? "Ролята е променена." : result.Error;
@@ -50,7 +50,7 @@ public class AdminController : Controller
     }
 
     [HttpPost]
-    public async Task<IActionResult> DeleteUser(int id)
+    public async Task<IActionResult> DeleteUser(string id)
     {
         var result = await _users.DeleteAsync(id, User.GetUserId());
         TempData[result.Succeeded ? "Success" : "Error"] = result.Succeeded ? "Потребителят е изтрит." : result.Error;
