@@ -11,10 +11,9 @@
 
 | Проект | Предназначение |
 |---|---|
-| `src/CastingStars.Data` | Entity класове (User, Project, Casting, Application, Audition) и константи за роли/статуси |
-| `src/CastingStars.Domain` | `CastingStarsDbContext`, конфигурации, миграции, хеширане на пароли, начални данни |
-| `src/CastingStars.Services` | Бизнес логика – услуги за акаунти, кастинги, кандидатури, прослушвания, проекти, потребители, Popularity, администрация |
-| `src/CastingStars.Web` | ASP.NET Core MVC – контролери, view модели, Razor изгледи, автентикация |
+| `src/CastingStars.Data` | Слой за данни: entity класове (`ApplicationUser`, Project, Casting, Application, Audition), константи за роли/статуси, `CastingStarsDbContext` (наследява `IdentityDbContext`), папка `Configurations` (`IEntityTypeConfiguration<T>` за всяка таблица), папка `Seed` (начални данни чрез `HasData`) и папка `Migrations` |
+| `src/CastingStars.Services` | Бизнес логика – услуги за кастинги, кандидатури, прослушвания, проекти, потребители, Popularity, администрация |
+| `src/CastingStars.Web` | ASP.NET Core MVC – контролери, view модели, Razor изгледи; ASP.NET Core Identity с готовите страници за вход, регистрация и управление на акаунта (`/Identity/Account/...`) |
 | `tests/CastingStars.Tests` | xUnit Unit тестове на бизнес логиката (EF Core InMemory) |
 | `.github/workflows/ci.yml` | GitHub Actions – restore, build, test + покритие |
 
@@ -28,7 +27,7 @@
    dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Server=localhost,1433;Database=CastingStars;User Id=sa;Password=<вашата-парола>;TrustServerCertificate=true;" --project src/CastingStars.Web
    ```
 
-2. Стартирайте приложението (в режим Development миграциите и началните данни се прилагат автоматично):
+2. Стартирайте приложението (в режим Development миграциите се прилагат автоматично; началните данни са част от миграцията):
 
    ```powershell
    dotnet run --project src/CastingStars.Web --launch-profile https
@@ -42,7 +41,7 @@ $env:Database__UseInMemory = "true"; dotnet run --project src/CastingStars.Web -
 
 ### Демонстрационни акаунти
 
-Парола за всички: `Demo123!`
+Парола за всички: `Demo123!`. Новорегистрираните потребители получават ролята Кандидат; администраторът може да ги направи Организатори от „Админ панел → Потребители“.
 
 | Роля | Имейл |
 |---|---|
@@ -50,10 +49,21 @@ $env:Database__UseInMemory = "true"; dotnet run --project src/CastingStars.Web -
 | Организатор | organizer@castingstars.local |
 | Администратор | admin@castingstars.local |
 
+## Миграции
+
+Миграциите се генерират само с инструментите на EF Core (не се пишат ръчно):
+
+```powershell
+dotnet ef migrations add <Име> --project src/CastingStars.Data --startup-project src/CastingStars.Web
+dotnet ef database update --project src/CastingStars.Data --startup-project src/CastingStars.Web
+```
+
+> База, създадена с миграциите отпреди въвеждането на Identity, трябва да се изтрие (`dotnet ef database drop`) и да се създаде наново.
+
 ## Тестове
 
 ```powershell
 dotnet test CastingStars.slnx --collect:"XPlat Code Coverage"
 ```
 
-55 Unit теста; покритие на бизнес слоя (`CastingStars.Services`) ≈ 95%.
+42 Unit теста (бизнес логика и начални данни); покритие на бизнес слоя (`CastingStars.Services`) ≈ 96%.
