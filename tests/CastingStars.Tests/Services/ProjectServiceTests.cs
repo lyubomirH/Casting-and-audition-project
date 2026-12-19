@@ -33,9 +33,9 @@ public class ProjectServiceTests
         using var db = TestDb.Create();
         var service = new ProjectService(db, new PopularityService(db), _time);
 
-        Assert.False((await service.CreateAsync(1, Valid with { MediaUrl = "javascript:alert(1)" })).Succeeded);
-        Assert.False((await service.CreateAsync(1, Valid with { Title = "" })).Succeeded);
-        Assert.False((await service.CreateAsync(1, Valid with { Description = "" })).Succeeded);
+        Assert.False((await service.CreateAsync("user-1", Valid with { MediaUrl = "javascript:alert(1)" })).Succeeded);
+        Assert.False((await service.CreateAsync("user-1", Valid with { Title = "" })).Succeeded);
+        Assert.False((await service.CreateAsync("user-1", Valid with { Description = "" })).Succeeded);
     }
 
     [Fact]

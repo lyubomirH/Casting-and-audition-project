@@ -32,9 +32,9 @@ public class CastingServiceTests
         using var db = TestDb.Create();
         var service = new CastingService(db, _time);
 
-        Assert.False((await service.CreateAsync(1, Input(TestDb.Now.AddDays(-1)))).Succeeded);
-        Assert.False((await service.CreateAsync(1, Input(TestDb.Now.AddDays(1), title: ""))).Succeeded);
-        Assert.False((await service.CreateAsync(1, Input(TestDb.Now.AddDays(1)) with { Description = " " })).Succeeded);
+        Assert.False((await service.CreateAsync("user-1", Input(TestDb.Now.AddDays(-1)))).Succeeded);
+        Assert.False((await service.CreateAsync("user-1", Input(TestDb.Now.AddDays(1), title: ""))).Succeeded);
+        Assert.False((await service.CreateAsync("user-1", Input(TestDb.Now.AddDays(1)) with { Description = " " })).Succeeded);
     }
 
     [Fact]

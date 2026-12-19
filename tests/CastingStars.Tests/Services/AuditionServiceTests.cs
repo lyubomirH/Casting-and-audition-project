@@ -11,7 +11,7 @@ public class AuditionServiceTests
 {
     private readonly FixedTimeProvider _time = new(TestDb.Now);
 
-    private record Setup(CastingStarsDbContext Db, AuditionService Service, int OrganizerId, int CandidateId, int ApplicationId);
+    private record Setup(CastingStarsDbContext Db, AuditionService Service, string OrganizerId, string CandidateId, int ApplicationId);
 
     private async Task<Setup> SetupAsync(string status)
     {
