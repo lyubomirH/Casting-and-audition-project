@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 #nullable disable
 
-namespace CastingStars.Domain.Migrations
+namespace CastingStars.Data.Migrations
 {
     [DbContext(typeof(CastingStarsDbContext))]
     partial class CastingStarsDbContextModelSnapshot : ModelSnapshot
@@ -17,7 +17,7 @@ namespace CastingStars.Domain.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.15")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -33,8 +33,9 @@ namespace CastingStars.Domain.Migrations
                     b.Property<DateTime>("AppliedOn")
                         .HasColumnType("datetime2");
 
-                    b.Property<int>("CandidateId")
-                        .HasColumnType("int");
+                    b.Property<string>("CandidateId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
 
                     b.Property<int>("CastingId")
                         .HasColumnType("int");
@@ -57,6 +58,173 @@ namespace CastingStars.Domain.Migrations
                         .IsUnique();
 
                     b.ToTable("Applications");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            AppliedOn = new DateTime(2026, 12, 2, 9, 0, 0, 0, DateTimeKind.Utc),
+                            CandidateId = "490dcc87-cf19-46ea-bdd6-040f97f185b5",
+                            CastingId = 1,
+                            CoverLetter = "Здравейте! Имам опит в ученически театър и много бих искал да участвам.",
+                            Status = "Pending"
+                        });
+                });
+
+            modelBuilder.Entity("CastingStars.Data.Entities.ApplicationUser", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<int>("AccessFailedCount")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Bio")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<string>("ConcurrencyStamp")
+                        .IsConcurrencyToken()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Email")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<bool>("EmailConfirmed")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("FullName")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("nvarchar(120)");
+
+                    b.Property<bool>("LockoutEnabled")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTimeOffset?>("LockoutEnd")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("NormalizedEmail")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<string>("NormalizedUserName")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<string>("PasswordHash")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PhoneNumber")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("PhoneNumberConfirmed")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("Popularity")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(0);
+
+                    b.Property<string>("ProfilePictureUrl")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("SecurityStamp")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("TwoFactorEnabled")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("UserName")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("NormalizedEmail")
+                        .HasDatabaseName("EmailIndex");
+
+                    b.HasIndex("NormalizedUserName")
+                        .IsUnique()
+                        .HasDatabaseName("UserNameIndex")
+                        .HasFilter("[NormalizedUserName] IS NOT NULL");
+
+                    b.ToTable("AspNetUsers", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_User_Popularity", "[Popularity] >= 0 AND [Popularity] <= 100");
+                        });
+
+                    b.HasData(
+                        new
+                        {
+                            Id = "c08e05c7-deeb-4628-b80d-2a6bc6619c3f",
+                            AccessFailedCount = 0,
+                            Bio = "Системен администратор",
+                            ConcurrencyStamp = "c08e05c7-deeb-4628-b80d-2a6bc6619c3f",
+                            CreatedOn = new DateTime(2026, 12, 1, 9, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "admin@castingstars.local",
+                            EmailConfirmed = true,
+                            FullName = "Admin CastingStars",
+                            LockoutEnabled = true,
+                            NormalizedEmail = "ADMIN@CASTINGSTARS.LOCAL",
+                            NormalizedUserName = "ADMIN@CASTINGSTARS.LOCAL",
+                            PasswordHash = "AQAAAAIAAYagAAAAEJObRZxfHooUC479LSrN0O/zXF8ihV9DRlINhK0TDQqU7uwfj0sHeXO4O2EZToWlqg==",
+                            PhoneNumberConfirmed = false,
+                            Popularity = 100,
+                            ProfilePictureUrl = "",
+                            SecurityStamp = "C08E05C7DEEB4628B80D2A6BC6619C3F",
+                            TwoFactorEnabled = false,
+                            UserName = "admin@castingstars.local"
+                        },
+                        new
+                        {
+                            Id = "f00faed8-46f6-4e03-9b05-1f4f56d276fb",
+                            AccessFailedCount = 0,
+                            Bio = "Организатор на кастинги",
+                            ConcurrencyStamp = "f00faed8-46f6-4e03-9b05-1f4f56d276fb",
+                            CreatedOn = new DateTime(2026, 12, 1, 9, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "organizer@castingstars.local",
+                            EmailConfirmed = true,
+                            FullName = "Demo Organizer",
+                            LockoutEnabled = true,
+                            NormalizedEmail = "ORGANIZER@CASTINGSTARS.LOCAL",
+                            NormalizedUserName = "ORGANIZER@CASTINGSTARS.LOCAL",
+                            PasswordHash = "AQAAAAIAAYagAAAAEJObRZxfHooUC479LSrN0O/zXF8ihV9DRlINhK0TDQqU7uwfj0sHeXO4O2EZToWlqg==",
+                            PhoneNumberConfirmed = false,
+                            Popularity = 33,
+                            ProfilePictureUrl = "",
+                            SecurityStamp = "F00FAED846F64E039B051F4F56D276FB",
+                            TwoFactorEnabled = false,
+                            UserName = "organizer@castingstars.local"
+                        },
+                        new
+                        {
+                            Id = "490dcc87-cf19-46ea-bdd6-040f97f185b5",
+                            AccessFailedCount = 0,
+                            Bio = "Начинаещ актьор",
+                            ConcurrencyStamp = "490dcc87-cf19-46ea-bdd6-040f97f185b5",
+                            CreatedOn = new DateTime(2026, 12, 1, 9, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "candidate@castingstars.local",
+                            EmailConfirmed = true,
+                            FullName = "Demo Candidate",
+                            LockoutEnabled = true,
+                            NormalizedEmail = "CANDIDATE@CASTINGSTARS.LOCAL",
+                            NormalizedUserName = "CANDIDATE@CASTINGSTARS.LOCAL",
+                            PasswordHash = "AQAAAAIAAYagAAAAEJObRZxfHooUC479LSrN0O/zXF8ihV9DRlINhK0TDQqU7uwfj0sHeXO4O2EZToWlqg==",
+                            PhoneNumberConfirmed = false,
+                            Popularity = 15,
+                            ProfilePictureUrl = "",
+                            SecurityStamp = "490DCC87CF1946EABDD6040F97F185B5",
+                            TwoFactorEnabled = false,
+                            UserName = "candidate@castingstars.local"
+                        });
                 });
 
             modelBuilder.Entity("CastingStars.Data.Entities.Audition", b =>
@@ -126,8 +294,9 @@ namespace CastingStars.Domain.Migrations
                         .HasMaxLength(150)
                         .HasColumnType("nvarchar(150)");
 
-                    b.Property<int>("OrganizerId")
-                        .HasColumnType("int");
+                    b.Property<string>("OrganizerId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
 
                     b.Property<string>("Requirements")
                         .IsRequired()
@@ -146,6 +315,41 @@ namespace CastingStars.Domain.Migrations
                     b.HasIndex("OrganizerId");
 
                     b.ToTable("Castings");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CreatedOn = new DateTime(2026, 12, 1, 9, 0, 0, 0, DateTimeKind.Utc),
+                            Deadline = new DateTime(2027, 3, 31, 21, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Търсим актьор/актриса за главна роля в независим късометражен филм.",
+                            Location = "София",
+                            OrganizerId = "f00faed8-46f6-4e03-9b05-1f4f56d276fb",
+                            Requirements = "Възраст 20–30 г., актьорски опит, свободно време през март.",
+                            Title = "Главна роля в късометражен филм „Сянка“"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CreatedOn = new DateTime(2026, 12, 1, 9, 0, 0, 0, DateTimeKind.Utc),
+                            Deadline = new DateTime(2027, 2, 28, 21, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Музикален клип на български изпълнител – нужни са 6 танцьори.",
+                            Location = "Пловдив",
+                            OrganizerId = "f00faed8-46f6-4e03-9b05-1f4f56d276fb",
+                            Requirements = "Хип-хоп или съвременен танц, предишен сценичен опит.",
+                            Title = "Танцьори за музикален клип"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CreatedOn = new DateTime(2026, 12, 1, 9, 0, 0, 0, DateTimeKind.Utc),
+                            Deadline = new DateTime(2026, 11, 30, 21, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Търсим глас за 30-секунден радио спот.",
+                            Location = "Онлайн",
+                            OrganizerId = "f00faed8-46f6-4e03-9b05-1f4f56d276fb",
+                            Requirements = "Добра дикция, домашно студио е предимство.",
+                            Title = "Озвучаване на рекламен спот"
+                        });
                 });
 
             modelBuilder.Entity("CastingStars.Data.Entities.Project", b =>
@@ -169,8 +373,9 @@ namespace CastingStars.Domain.Migrations
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)");
 
-                    b.Property<int>("OwnerId")
-                        .HasColumnType("int");
+                    b.Property<string>("OwnerId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
 
                     b.Property<string>("Title")
                         .IsRequired()
@@ -182,9 +387,70 @@ namespace CastingStars.Domain.Migrations
                     b.HasIndex("OwnerId");
 
                     b.ToTable("Projects");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CreatedOn = new DateTime(2026, 12, 1, 9, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Видеозапис на монолога „Да бъдеш или не“ от ученическа постановка.",
+                            MediaUrl = "https://www.youtube.com/",
+                            OwnerId = "490dcc87-cf19-46ea-bdd6-040f97f185b5",
+                            Title = "Монолог от „Хамлет“"
+                        });
                 });
 
-            modelBuilder.Entity("CastingStars.Data.Entities.User", b =>
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("ConcurrencyStamp")
+                        .IsConcurrencyToken()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Name")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<string>("NormalizedName")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("NormalizedName")
+                        .IsUnique()
+                        .HasDatabaseName("RoleNameIndex")
+                        .HasFilter("[NormalizedName] IS NOT NULL");
+
+                    b.ToTable("AspNetRoles", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = "c92039c8-58ca-42ba-bd8d-e1e2daee33ab",
+                            ConcurrencyStamp = "c92039c8-58ca-42ba-bd8d-e1e2daee33ab",
+                            Name = "Candidate",
+                            NormalizedName = "CANDIDATE"
+                        },
+                        new
+                        {
+                            Id = "3d2f8347-cabb-40f9-8ac3-aa2272dceda7",
+                            ConcurrencyStamp = "3d2f8347-cabb-40f9-8ac3-aa2272dceda7",
+                            Name = "Organizer",
+                            NormalizedName = "ORGANIZER"
+                        },
+                        new
+                        {
+                            Id = "0cd08130-9a74-4b1d-b2bd-e6b68514b9a0",
+                            ConcurrencyStamp = "0cd08130-9a74-4b1d-b2bd-e6b68514b9a0",
+                            Name = "Admin",
+                            NormalizedName = "ADMIN"
+                        });
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -192,55 +458,128 @@ namespace CastingStars.Domain.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("Bio")
-                        .IsRequired()
+                    b.Property<string>("ClaimType")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<DateTime>("CreatedOn")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("Email")
-                        .IsRequired()
-                        .HasMaxLength(200)
-                        .HasColumnType("nvarchar(200)");
-
-                    b.Property<string>("FullName")
-                        .IsRequired()
-                        .HasMaxLength(120)
-                        .HasColumnType("nvarchar(120)");
-
-                    b.Property<string>("PasswordHash")
-                        .IsRequired()
+                    b.Property<string>("ClaimValue")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("Popularity")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int")
-                        .HasDefaultValue(0);
-
-                    b.Property<string>("ProfilePictureUrl")
+                    b.Property<string>("RoleId")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Role")
-                        .IsRequired()
-                        .HasMaxLength(20)
-                        .HasColumnType("nvarchar(20)");
+                        .HasColumnType("nvarchar(450)");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("Email")
-                        .IsUnique();
+                    b.HasIndex("RoleId");
 
-                    b.ToTable("Users", t =>
+                    b.ToTable("AspNetRoleClaims", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ClaimType")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ClaimValue")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("AspNetUserClaims", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>
+                {
+                    b.Property<string>("LoginProvider")
+                        .HasMaxLength(128)
+                        .HasColumnType("nvarchar(128)");
+
+                    b.Property<string>("ProviderKey")
+                        .HasMaxLength(128)
+                        .HasColumnType("nvarchar(128)");
+
+                    b.Property<string>("ProviderDisplayName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("LoginProvider", "ProviderKey");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("AspNetUserLogins", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserRole<string>", b =>
+                {
+                    b.Property<string>("UserId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("RoleId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("UserId", "RoleId");
+
+                    b.HasIndex("RoleId");
+
+                    b.ToTable("AspNetUserRoles", (string)null);
+
+                    b.HasData(
+                        new
                         {
-                            t.HasCheckConstraint("CK_User_Popularity", "[Popularity] >= 0 AND [Popularity] <= 100");
+                            UserId = "c08e05c7-deeb-4628-b80d-2a6bc6619c3f",
+                            RoleId = "0cd08130-9a74-4b1d-b2bd-e6b68514b9a0"
+                        },
+                        new
+                        {
+                            UserId = "f00faed8-46f6-4e03-9b05-1f4f56d276fb",
+                            RoleId = "3d2f8347-cabb-40f9-8ac3-aa2272dceda7"
+                        },
+                        new
+                        {
+                            UserId = "490dcc87-cf19-46ea-bdd6-040f97f185b5",
+                            RoleId = "c92039c8-58ca-42ba-bd8d-e1e2daee33ab"
                         });
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
+                {
+                    b.Property<string>("UserId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("LoginProvider")
+                        .HasMaxLength(128)
+                        .HasColumnType("nvarchar(128)");
+
+                    b.Property<string>("Name")
+                        .HasMaxLength(128)
+                        .HasColumnType("nvarchar(128)");
+
+                    b.Property<string>("Value")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("UserId", "LoginProvider", "Name");
+
+                    b.ToTable("AspNetUserTokens", (string)null);
                 });
 
             modelBuilder.Entity("CastingStars.Data.Entities.Application", b =>
                 {
-                    b.HasOne("CastingStars.Data.Entities.User", "Candidate")
+                    b.HasOne("CastingStars.Data.Entities.ApplicationUser", "Candidate")
                         .WithMany("Applications")
                         .HasForeignKey("CandidateId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -270,7 +609,7 @@ namespace CastingStars.Domain.Migrations
 
             modelBuilder.Entity("CastingStars.Data.Entities.Casting", b =>
                 {
-                    b.HasOne("CastingStars.Data.Entities.User", "Organizer")
+                    b.HasOne("CastingStars.Data.Entities.ApplicationUser", "Organizer")
                         .WithMany("OrganizedCastings")
                         .HasForeignKey("OrganizerId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -281,7 +620,7 @@ namespace CastingStars.Domain.Migrations
 
             modelBuilder.Entity("CastingStars.Data.Entities.Project", b =>
                 {
-                    b.HasOne("CastingStars.Data.Entities.User", "Owner")
+                    b.HasOne("CastingStars.Data.Entities.ApplicationUser", "Owner")
                         .WithMany("Projects")
                         .HasForeignKey("OwnerId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -290,23 +629,74 @@ namespace CastingStars.Domain.Migrations
                     b.Navigation("Owner");
                 });
 
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
+                {
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
+                        .WithMany()
+                        .HasForeignKey("RoleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>
+                {
+                    b.HasOne("CastingStars.Data.Entities.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>
+                {
+                    b.HasOne("CastingStars.Data.Entities.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserRole<string>", b =>
+                {
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
+                        .WithMany()
+                        .HasForeignKey("RoleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("CastingStars.Data.Entities.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
+                {
+                    b.HasOne("CastingStars.Data.Entities.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("CastingStars.Data.Entities.Application", b =>
                 {
                     b.Navigation("Audition");
                 });
 
-            modelBuilder.Entity("CastingStars.Data.Entities.Casting", b =>
-                {
-                    b.Navigation("Applications");
-                });
-
-            modelBuilder.Entity("CastingStars.Data.Entities.User", b =>
+            modelBuilder.Entity("CastingStars.Data.Entities.ApplicationUser", b =>
                 {
                     b.Navigation("Applications");
 
                     b.Navigation("OrganizedCastings");
 
                     b.Navigation("Projects");
+                });
+
+            modelBuilder.Entity("CastingStars.Data.Entities.Casting", b =>
+                {
+                    b.Navigation("Applications");
                 });
 #pragma warning restore 612, 618
         }
